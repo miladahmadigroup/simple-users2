@@ -1,0 +1,16 @@
+{
+  "name": "simple-users",
+  "version": "1.0.0",
+  "description": "افزونه ساده مدیریت کاربران",
+  "author": "Central App",
+  "api_endpoints": [
+    "register",
+    "login", 
+    "profile",
+    "users"
+  ],
+  "views": [
+    "register",
+    "login"
+  ]
+}

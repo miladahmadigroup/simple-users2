@@ -1,0 +1,134 @@
+{
+  "plugin": {
+    "name": "simple-users",
+    "display_name": "کاربران ساده",
+    "version": "1.0.0",
+    "description": "افزونه ساده مدیریت کاربران بدون پیچیدگی",
+    "author": "Central App"
+  },
+  "api_endpoints": [
+    {
+      "name": "register",
+      "method": "POST",
+      "description": "ثبت‌نام کاربر جدید",
+      "parameters": {
+        "name": "نام کاربر",
+        "email": "آدرس ایمیل",
+        "password": "رمز عبور"
+      },
+      "example_request": "callCentralAPI('simple-users', 'register', {name: 'علی', email: 'ali@test.com', password: '123456'})",
+      "response_example": {
+        "success": true,
+        "message": "ثبت‌نام موفق",
+        "user_id": 123
+      }
+    },
+    {
+      "name": "login",
+      "method": "POST", 
+      "description": "ورود کاربر و دریافت token",
+      "parameters": {
+        "email": "آدرس ایمیل",
+        "password": "رمز عبور"
+      },
+      "example_request": "callCentralAPI('simple-users', 'login', {email: 'ali@test.com', password: '123456'})",
+      "response_example": {
+        "success": true,
+        "message": "ورود موفق",
+        "token": "eyJ1c2VyX2lkIjoxMjM...",
+        "user": {
+          "id": 123,
+          "name": "علی",
+          "email": "ali@test.com"
+        }
+      }
+    },
+    {
+      "name": "profile",
+      "method": "GET",
+      "description": "دریافت اطلاعات پروفایل کاربر",
+      "authentication": "Bearer Token required",
+      "example_request": "callCentralAPI('simple-users', 'profile', {}, token)",
+      "response_example": {
+        "success": true,
+        "user": {
+          "id": 123,
+          "name": "علی",
+          "email": "ali@test.com",
+          "status": "active",
+          "created_at": "2024-01-01 12:00:00"
+        }
+      }
+    },
+    {
+      "name": "users",
+      "method": "GET",
+      "description": "دریافت لیست کاربران (فقط ادمین)",
+      "authentication": "Admin access required",
+      "parameters": {
+        "page": "شماره صفحه (اختیاری)"
+      },
+      "example_request": "callCentralAPI('simple-users', 'users', {page: 1})",
+      "response_example": {
+        "success": true,
+        "users": [],
+        "total": 50,
+        "page": 1,
+        "total_pages": 3
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "register",
+      "description": "فرم ثبت‌نام ساده",
+      "parameters": {
+        "redirect_url": "آدرس انتقال پس از ثبت‌نام (اختیاری)"
+      },
+      "usage_example": "getViewFromCentral('simple-users', 'register', {redirect_url: '/dashboard'})"
+    },
+    {
+      "name": "login", 
+      "description": "فرم ورود ساده",
+      "parameters": {
+        "redirect_url": "آدرس انتقال پس از ورود (اختیاری)"
+      },
+      "usage_example": "getViewFromCentral('simple-users', 'login', {redirect_url: '/profile'})"
+    }
+  ],
+  "admin_pages": [
+    {
+      "title": "کاربران ساده",
+      "url": "/admin/plugins/simple-users/users.php",
+      "description": "مشاهده لیست کاربران ثبت‌نام شده"
+    }
+  ],
+  "database_tables": [
+    {
+      "name": "simple_users",
+      "description": "جدول کاربران",
+      "fields": {
+        "id": "شناسه یکتا",
+        "name": "نام کاربر", 
+        "email": "آدرس ایمیل",
+        "password": "رمز عبور هش شده",
+        "status": "وضعیت (active/inactive)",
+        "created_at": "تاریخ ثبت‌نام"
+      }
+    }
+  ],
+  "installation": [
+    "فایل‌های افزونه را در پوشه plugins/simple-users قرار دهید",
+    "از پنل ادمین افزونه را فعال کنید",
+    "جدول simple_users به صورت خودکار ایجاد می‌شود"
+  ],
+  "examples": {
+    "complete_register_flow": {
+      "html": "<div id='register-form'></div>",
+      "javascript": "getViewFromCentral('simple-users', 'register').then(html => {\n  document.getElementById('register-form').innerHTML = html;\n});"
+    },
+    "api_with_auth": {
+      "javascript": "// دریافت پروفایل با token\nfetch('/api/plugins/simple-users/profile', {\n  headers: {\n    'Authorization': 'Bearer ' + localStorage.getItem('user_token')\n  }\n}).then(response => response.json())\n  .then(data => console.log(data));"
+    }
+  }
+}
